@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a Booking — GrandChauffeur</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'gold': '#D6A83F',
+        'on-gold': '#261A00',
+        'gold-container': '#FFEFD5',
+        'on-gold-container': '#402D00',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF1FF',
+        'light-on-primary-container': '#071C36',
+        'light-secondary': '#D6A83F',
+        'light-on-secondary': '#261A00',
+        'light-secondary-container': '#FFEFD5',
+        'light-on-secondary-container': '#402D00',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E8EEF5',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#505F76',
+        'light-outline': '#8292AA',
+        'light-outline-variant': '#E1E2EA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between">
+    <div class="flex items-center gap-gutter-md">
+      <a href="../customer_dashboard/code.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back_ios_new</span>
+      </a>
+      <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Create a Booking</h1>
+    </div>
+    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Step 1 of 2</span>
+  </header>
+
+  <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg pb-10">
+    <form id="bookingForm" class="flex flex-col gap-gutter-lg" novalidate>
+      <!-- Route Details -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Journey Route &amp; Schedule</h2>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Pickup location</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-gold text-title-md" aria-hidden="true">radio_button_checked</span>
+            <input id="bPickup" type="text" value="Park Hyatt Sydney, The Rocks" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-navy focus:ring-1 focus:ring-navy">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Destination</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-navy text-title-md" aria-hidden="true">location_on</span>
+            <input id="bDest" type="text" value="Lilianfels Resort, Blue Mountains" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-navy focus:ring-1 focus:ring-navy">
+          </div>
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Date</span>
+            <input id="bDate" type="date" value="2026-12-16" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm font-body text-body-md tabular-nums focus:border-navy focus:ring-1 focus:ring-navy">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Pickup time</span>
+            <input id="bTime" type="time" value="14:30" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm font-body text-body-md tabular-nums focus:border-navy focus:ring-1 focus:ring-navy">
+          </label>
+        </div>
+      </section>
+
+      <!-- Passengers & Luggage -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Passengers &amp; Luggage</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Passengers</span>
+            <select id="bPax" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm font-body text-body-md">
+              <option>1 Passenger</option>
+              <option selected>2 Passengers</option>
+              <option>3 Passengers</option>
+              <option>4+ Passengers</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Luggage</span>
+            <select id="bLuggage" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm font-body text-body-md">
+              <option>Carry-on only</option>
+              <option selected>2 Suitcases, 1 Garment</option>
+              <option>4+ Large Suitcases</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Vehicle Preference -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Vehicle Preference</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <label class="flex items-center gap-gutter-md p-gutter-md rounded-md border-2 border-navy bg-light-primary-container cursor-pointer">
+            <input type="radio" name="vehicle" value="First Class Sedan (Mercedes-Benz S-Class)" checked class="text-navy focus:ring-navy">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBX8T8wnTnVmWwtvOUEu_TPeM_j5AUhc3YEZJz0YGi3LshS0ZnpcLRzULDctOULlFrwDcOdazXzbhrUgdXW7ijn2nVa9Lv2k14dCQjysBQd2Ow6rGc5cNaYJPx668wwWrGohurPZOFZW4ofazwHhwoypIZB5VNOeT7E6e14xA84xf8Aa_Zf88nnKAOiNAIcPIo7QD9blIBvPPGqQtihQGeNeYlImAQEsXdeiC3cyy0CCMbd8w" alt="Mercedes-Benz S-Class" class="w-16 h-10 rounded-sm object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <span class="font-headline text-label-lg text-light-on-surface block" data-design-text-token="label-lg">First Class Sedan</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mercedes-Benz S-Class • Est. A$460–510</span>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-gutter-md p-gutter-md rounded-md border border-light-outline-variant cursor-pointer">
+            <input type="radio" name="vehicle" value="Executive Sedan (BMW 7 Series)" class="text-navy focus:ring-navy">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfBoDPbq7E-E1FCC-7n7nniMS5GEqvFt5GEwDVWouxihTGhIjjGhC0GuVzL9W5MIvPtdwpjXpFZQZUnRhmx16MUlAZEwu-YuR82SW5FSDN9SToaA3MZZIs1Xn_RNVwzDEdEvU5irURKdvnmoVGrUc054jvn5NQGVm9IUjz5WSzy5oxNrWN73JSAyFz4DKGInsPjCZyBkd1ms-GhWvmsPXy45OnHlHr8iBFcdIQ3vVJBnc" alt="BMW 7 Series" class="w-16 h-10 rounded-sm object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <span class="font-headline text-label-lg text-light-on-surface block" data-design-text-token="label-lg">Executive Sedan</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">BMW 7 Series • Est. A$410–450</span>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-gutter-md p-gutter-md rounded-md border border-light-outline-variant cursor-pointer">
+            <input type="radio" name="vehicle" value="Luxury MPV (Mercedes-Benz V-Class)" class="text-navy focus:ring-navy">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkVQUc6LuSQfi8pCze72B7Mm1Zp8PXPlunUjd5V-an7_fuZUDbw3vwJsl8FYIUgVyssqy4nxlso35JdYiR7_3p1G8Vw1-dlnOLvDhJDuPi3XdI7il76cEwkzMP0NXbaZDQgLIeb7JNeWXFviDl7bM5yDaxQqPyiWwaC-4or7dXW46kGA3RVh9rZZaXLs7XqaY0shVh5RYyqp4_OlWvx2S8BaizGIZH4lEq2-anBafRh3jhMQ" alt="Mercedes-Benz V-Class" class="w-16 h-10 rounded-sm object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <span class="font-headline text-label-lg text-light-on-surface block" data-design-text-token="label-lg">Luxury MPV</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mercedes-Benz V-Class • Up to 6 Guests</span>
+            </div>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Special instructions</span>
+          <textarea id="bNotes" rows="2" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm font-body text-body-md focus:border-navy focus:ring-1 focus:ring-navy">Quiet cabin preferred, meet at Hickson Rd porte-cochere.</textarea>
+        </label>
+      </section>
+
+      <button type="submit" class="w-full bg-navy text-on-navy font-label text-label-lg py-gutter-md rounded-md hover:opacity-95" data-design-text-token="label-lg">
+        Review Booking Details →
+      </button>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      window.location.href = '../booking_review/code.html';
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Requests &amp; Proposals — GrandChauffeur</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'gold': '#D6A83F',
+        'on-gold': '#261A00',
+        'gold-container': '#FFEFD5',
+        'on-gold-container': '#402D00',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF1FF',
+        'light-on-primary-container': '#071C36',
+        'light-secondary': '#D6A83F',
+        'light-on-secondary': '#261A00',
+        'light-secondary-container': '#FFEFD5',
+        'light-on-secondary-container': '#402D00',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E8EEF5',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#505F76',
+        'light-outline': '#8292AA',
+        'light-outline-variant': '#E1E2EA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between">
+    <div class="flex items-center gap-gutter-md">
+      <div class="w-8 h-8 rounded-sm bg-navy flex items-center justify-center">
+        <span class="material-symbols-outlined text-gold text-title-md" aria-hidden="true">workspace_premium</span>
+      </div>
+      <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Requests</h1>
+    </div>
+    <a href="../driver_profile/code.html" aria-label="Driver Profile">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-GgmIWX8si-tCGngJsFtu9pN6ABhBNY8CAG4KhaOzwrBTlra_gyRKiFyMfki5yIi1JjBYwi3S2xqLGFhLifRaMO1CiYqwv_C-mvgof5XbBMP53t54VeZpTzgHr7jOqoqx4_1FIOHzKkOWokwiQZEZpyoLWOVZMvdMFEv2N3rHj2ev8Pcg-wfXdVlo2qCY-DsJK7XTg41-R6shg5WcPmiM26GmqLhb5eQdd7n8SQlfMq8chCXTew" alt="Marcus Vance" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
+    </a>
+  </header>
+
+  <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg pb-24">
+    <!-- Filter Pills -->
+    <div class="flex items-center gap-gutter-sm overflow-x-auto" role="tablist" aria-label="Request filters">
+      <button type="button" data-filter="all" class="filter-btn bg-navy text-on-navy font-label text-label-md px-gutter-lg py-gutter-sm rounded-full whitespace-nowrap" data-design-text-token="label-md">All Requests (3)</button>
+      <button type="button" data-filter="full-day" class="filter-btn bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md px-gutter-lg py-gutter-sm rounded-full whitespace-nowrap" data-design-text-token="label-md">Full-Day</button>
+      <button type="button" data-filter="intercity" class="filter-btn bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md px-gutter-lg py-gutter-sm rounded-full whitespace-nowrap" data-design-text-token="label-md">Intercity</button>
+    </div>
+
+    <!-- Request 1: Julian Sterling -->
+    <article data-category="full-day" class="request-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-navy text-gold font-headline text-label-lg flex items-center justify-center shrink-0">JS</div>
+          <div>
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Julian Sterling</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">4.9 ★ • VIP Client</p>
+          </div>
+        </div>
+        <span class="bg-gold-container text-on-gold-container font-label text-label-sm px-gutter-md py-gutter-xs rounded-full" data-design-text-token="label-sm">Full-Day • 10 Hours</span>
+      </div>
+
+      <div class="bg-light-surface-container-low rounded-md px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-light-on-surface-variant text-title-md" aria-hidden="true">calendar_today</span>
+        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Tomorrow, 08:30 AM</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-gold text-title-md mt-0.5" aria-hidden="true">radio_button_checked</span>
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">PICKUP</span>
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Crown Towers Sydney, Barangaroo</span>
+          </div>
+        </div>
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-navy text-title-md mt-0.5" aria-hidden="true">location_on</span>
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">DESTINATION</span>
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Sydney CBD &amp; Eastern Suburbs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">2 Passengers • 2 Suitcases, 1 Carry-on</span>
+      </div>
+
+      <div class="bg-light-surface-container-low rounded-md p-gutter-md flex items-center justify-between">
+        <div>
+          <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Proposed Fare</span>
+          <span class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">A$520.00</span>
+        </div>
+        <div class="text-right">
+          <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Est. Earnings</span>
+          <span class="font-headline text-title-lg text-on-gold-container tabular-nums" data-design-text-token="title-lg">A$442.00</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <a href="../passenger_trip_details/code.html" class="bg-navy text-on-navy font-label text-label-md py-gutter-sm px-gutter-sm rounded-md flex items-center justify-center gap-gutter-xs hover:opacity-95" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+          Accept
+        </a>
+        <button type="button" onclick="openCounterModal(&#39;Julian Sterling&#39;, &#39;520.00&#39;)" class="bg-gold text-on-gold font-label text-label-md py-gutter-sm px-gutter-sm rounded-md flex items-center justify-center hover:opacity-95" data-design-text-token="label-md">Counter Offer</button>
+        <button type="button" onclick="this.closest(&#39;article&#39;).remove()" class="bg-light-error-container text-light-on-error-container font-label text-label-md py-gutter-sm px-gutter-sm rounded-md flex items-center justify-center hover:opacity-90" data-design-text-token="label-md">Reject</button>
+      </div>
+    </article>
+
+    <!-- Request 2: Sophia Laurent -->
+    <article data-category="intercity" class="request-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-light-primary-container text-navy font-headline text-label-lg flex items-center justify-center shrink-0">SL</div>
+          <div>
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Sophia Laurent</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">5.0 ★ • Corporate</p>
+          </div>
+        </div>
+        <span class="bg-light-primary-container text-light-on-primary-container font-label text-label-sm px-gutter-md py-gutter-xs rounded-full" data-design-text-token="label-sm">Intercity • 142 km</span>
+      </div>
+
+      <div class="bg-light-surface-container-low rounded-md px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-light-on-surface-variant text-title-md" aria-hidden="true">calendar_today</span>
+        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Fri, 18 Dec • 11:00 AM</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-gold text-title-md mt-0.5" aria-hidden="true">radio_button_checked</span>
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">PICKUP</span>
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Sydney Airport (SYD) International</span>
+          </div>
+        </div>
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-navy text-title-md mt-0.5" aria-hidden="true">location_on</span>
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">DESTINATION</span>
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Hunter Valley, Pokolbin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">3 Passengers • 4 Suitcases</span>
+      </div>
+
+      <div class="bg-light-surface-container-low rounded-md p-gutter-md flex items-center justify-between">
+        <div>
+          <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Proposed Fare</span>
+          <span class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">A$360.00</span>
+        </div>
+        <div class="text-right">
+          <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Est. Earnings</span>
+          <span class="font-headline text-title-lg text-on-gold-container tabular-nums" data-design-text-token="title-lg">A$306.00</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <a href="../passenger_trip_details/code.html" class="bg-navy text-on-navy font-label text-label-md py-gutter-sm px-gutter-sm rounded-md flex items-center justify-center gap-gutter-xs hover:opacity-95" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+          Accept
+        </a>
+        <button type="button" onclick="openCounterModal(&#39;Sophia Laurent&#39;, &#39;360.00&#39;)" class="bg-gold text-on-gold font-label text-label-md py-gutter-sm px-gutter-sm rounded-md flex items-center justify-center hover:opacity-95" data-design-text-token="label-md">Counter Offer</button>
+        <button type="button" onclick="this.closest(&#39;article&#39;).remove()" class="bg-light-error-container text-light-on-error-container font-label text-label-md py-gutter-sm px-gutter-sm rounded-md flex items-center justify-center hover:opacity-90" data-design-text-token="label-md">Reject</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Counter Offer Modal -->
+  <div id="counterModal" hidden class="fixed inset-0 z-30 bg-navy/60 flex items-end justify-center p-gutter-lg">
+    <div class="bg-light-surface-container-lowest rounded-xl p-gutter-xl w-full max-w-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Submit Counter Proposal</h3>
+        <button type="button" onclick="closeCounterModal()" aria-label="Close" class="text-light-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="counterClient" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Client: Julian Sterling</p>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Proposed fare (AUD)</span>
+        <input id="counterInput" type="number" value="560" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm font-headline text-title-lg tabular-nums">
+      </label>
+      <button type="button" onclick="submitCounterOffer()" class="w-full bg-navy text-on-navy font-label text-label-lg py-gutter-md rounded-md" data-design-text-token="label-lg">Send Proposal to Client</button>
+    </div>
+  </div>
+
+  <!-- Shared Navy Bottom Navigation -->
+  <nav aria-label="Driver Navigation" class="sticky bottom-0 z-20 bg-navy text-on-navy px-gutter-xl py-gutter-sm flex items-center justify-between border-t border-navy">
+    <a href="../driver_dashboard/code.html" class="flex flex-col items-center gap-gutter-xs text-light-outline hover:text-on-navy">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+    </a>
+    <a href="code.html" class="flex flex-col items-center gap-gutter-xs text-gold">
+      <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inbox</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Requests</span>
+    </a>
+    <a href="../driver_earnings/code.html" class="flex flex-col items-center gap-gutter-xs text-light-outline hover:text-on-navy">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Earnings</span>
+    </a>
+    <a href="../active_trip/code.html" class="flex flex-col items-center gap-gutter-xs text-light-outline hover:text-on-navy">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">navigation</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+    </a>
+  </nav>
+
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(function(b) {
+          b.className = 'filter-btn bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md px-gutter-lg py-gutter-sm rounded-full whitespace-nowrap';
+        });
+        btn.className = 'filter-btn bg-navy text-on-navy font-label text-label-md px-gutter-lg py-gutter-sm rounded-full whitespace-nowrap';
+        document.querySelectorAll('.request-card').forEach(function(card) {
+          card.hidden = (filter !== 'all' && card.getAttribute('data-category') !== filter);
+        });
+      });
+    });
+
+    function openCounterModal(client, fare) {
+      document.getElementById('counterClient').textContent = 'Client: ' + client + ' (Requested A$' + fare + ')';
+      document.getElementById('counterInput').value = Math.round(parseFloat(fare) + 40);
+      document.getElementById('counterModal').hidden = false;
+    }
+    function closeCounterModal() {
+      document.getElementById('counterModal').hidden = true;
+    }
+    function submitCounterOffer() {
+      closeCounterModal();
+      window.location.href = '../passenger_trip_details/code.html';
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmation — GrandChauffeur</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'gold': '#D6A83F',
+        'on-gold': '#261A00',
+        'gold-container': '#FFEFD5',
+        'on-gold-container': '#402D00',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF1FF',
+        'light-on-primary-container': '#071C36',
+        'light-secondary': '#D6A83F',
+        'light-on-secondary': '#261A00',
+        'light-secondary-container': '#FFEFD5',
+        'light-on-secondary-container': '#402D00',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E8EEF5',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#505F76',
+        'light-outline': '#8292AA',
+        'light-outline-variant': '#E1E2EA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between">
+    <div class="flex items-center gap-gutter-md">
+      <div class="w-8 h-8 rounded-sm bg-navy flex items-center justify-center">
+        <span class="material-symbols-outlined text-gold text-title-md" aria-hidden="true">workspace_premium</span>
+      </div>
+      <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Booking Confirmed</h1>
+    </div>
+    <a href="../customer_dashboard/code.html" class="font-label text-label-md text-navy" data-design-text-token="label-md">Home</a>
+  </header>
+
+  <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg pb-10">
+    <!-- Confirmation Hero -->
+    <section class="bg-navy text-on-navy rounded-lg p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+      <div class="w-12 h-12 rounded-full bg-gold text-on-gold flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check</span>
+      </div>
+      <span class="font-label text-label-sm text-gold uppercase tracking-wider" data-design-text-token="label-sm">RESERVATION SECURED</span>
+      <h2 class="font-display text-display-lg-mobile text-on-navy font-mono tabular-nums" data-design-text-token="display-lg-mobile">#GC-9042</h2>
+      <span class="bg-success-container text-on-success-container font-label text-label-sm px-gutter-md py-gutter-xs rounded-full" data-design-text-token="label-sm">Status: Chauffeur Assigned</span>
+    </section>
+
+    <!-- Selected Driver & Price -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-GgmIWX8si-tCGngJsFtu9pN6ABhBNY8CAG4KhaOzwrBTlra_gyRKiFyMfki5yIi1JjBYwi3S2xqLGFhLifRaMO1CiYqwv_C-mvgof5XbBMP53t54VeZpTzgHr7jOqoqx4_1FIOHzKkOWokwiQZEZpyoLWOVZMvdMFEv2N3rHj2ev8Pcg-wfXdVlo2qCY-DsJK7XTg41-R6shg5WcPmiM26GmqLhb5eQdd7n8SQlfMq8chCXTew" alt="Marcus Vance" class="w-12 h-12 rounded-full object-cover border border-gold">
+        <div>
+          <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Marcus Vance</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mercedes-Benz S-Class • SYD-884</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Confirmed Price</span>
+        <span class="font-headline text-headline-md text-navy tabular-nums" data-design-text-token="headline-md">A$485.00</span>
+      </div>
+    </section>
+
+    <!-- Pickup & Destination -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Itinerary</h3>
+      <div class="flex flex-col gap-gutter-sm">
+        <div>
+          <span class="font-label text-label-sm text-on-gold-container block" data-design-text-token="label-sm">PICKUP • TODAY 14:30</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Park Hyatt Sydney, The Rocks</span>
+        </div>
+        <div>
+          <span class="font-label text-label-sm text-navy block" data-design-text-token="label-sm">DESTINATION</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Lilianfels Resort, Blue Mountains</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex flex-col gap-gutter-sm">
+      <a href="../customer_trip_tracking/code.html" class="w-full bg-navy text-on-navy font-label text-label-lg py-gutter-md rounded-md text-center hover:opacity-95" data-design-text-token="label-lg">
+        Track Chauffeur Live →
+      </a>
+      <a href="../customer_dashboard/code.html" class="w-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg py-gutter-md rounded-md text-center" data-design-text-token="label-lg">
+        Return to Dashboard
+      </a>
+    </div>
+  </main>
+
+
+</body></html>

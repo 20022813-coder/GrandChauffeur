@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lo-Fi Wireframe: Driver Dashboard &amp; Requests</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'gold': '#D6A83F',
+        'on-gold': '#261A00',
+        'gold-container': '#FFEFD5',
+        'on-gold-container': '#402D00',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF1FF',
+        'light-on-primary-container': '#071C36',
+        'light-secondary': '#D6A83F',
+        'light-on-secondary': '#261A00',
+        'light-secondary-container': '#FFEFD5',
+        'light-on-secondary-container': '#402D00',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E8EEF5',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#505F76',
+        'light-outline': '#8292AA',
+        'light-outline-variant': '#E1E2EA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-white text-black font-mono min-h-[884px] flex flex-col border-2 border-black" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="border-b-2 border-black px-4 py-3 flex items-center justify-between bg-gray-100">
+    <div class="flex items-center gap-2">
+      <div class="px-1.5 py-1 bg-white border border-black flex items-center justify-center text-xs font-bold">GC</div>
+      <span class="text-sm font-bold uppercase">[Screen 2.1] Driver Hub</span>
+    </div>
+    <div class="w-7 h-7 rounded-full border-2 border-black flex items-center justify-center text-[10px]">DRV</div>
+  </header>
+
+  <main class="flex-1 p-4 flex flex-col gap-4">
+    <div class="border border-dashed border-black bg-gray-100 p-2 text-xs">
+      FLOW: Driver Reg → [Dashboard] → [Requests] → Trip Details → Active → Earnings
+    </div>
+
+    <!-- Driver Identity + Toggle -->
+    <section class="border-2 border-black p-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-full border border-dashed border-black flex items-center justify-center text-[10px]">IMG</div>
+        <div class="text-xs">
+          <div class="font-bold">[Chauffeur Name]</div>
+          <div>[Vehicle + Rego]</div>
+        </div>
+      </div>
+      <div class="border-2 border-black px-2 py-1 text-xs font-bold">[ON/OFF]</div>
+    </section>
+
+    <!-- 2-Col KPI Grid -->
+    <section class="grid grid-cols-2 gap-3">
+      <div class="border-2 border-black p-3 text-xs">
+        <div class="text-gray-600">[Today&#39;s Earnings]</div>
+        <div class="text-base font-bold mt-1">[A$XXX.XX]</div>
+      </div>
+      <div class="border-2 border-black p-3 text-xs">
+        <div class="text-gray-600">[Completed Trips]</div>
+        <div class="text-base font-bold mt-1">[Count + Hrs]</div>
+      </div>
+    </section>
+
+    <!-- Booking Request Card -->
+    <section class="border-2 border-black p-3 flex flex-col gap-2">
+      <div class="flex justify-between text-xs font-bold border-b border-black pb-1">
+        <span>[Incoming Request Card]</span>
+        <span>[Charter Type]</span>
+      </div>
+      <div class="text-xs">[Passenger Name • Rating ★ • Pax/Luggage]</div>
+      <div class="border border-dashed border-black p-2 text-xs">[Pickup → Destination + Date/Time]</div>
+      <div class="flex justify-between text-xs font-bold">
+        <span>[Proposed: A$XXX]</span>
+        <span>[Est. Net: A$XXX]</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold mt-1">
+        <a href="../lo_fi_trip_details_active_trip/code.html" class="border-2 border-black bg-black text-white py-2">[Accept]</a>
+        <span class="border-2 border-black py-2">[Counter]</span>
+        <span class="border border-black py-2">[Reject]</span>
+      </div>
+    </section>
+  </main>
+
+  <nav class="border-t-2 border-black bg-gray-100 px-4 py-2 grid grid-cols-4 text-center text-[11px] font-bold">
+    <span class="underline">[Dash]</span>
+    <span>[Requests]</span>
+    <span>[Earnings]</span>
+    <span>[Active]</span>
+  </nav>
+
+
+</body></html>

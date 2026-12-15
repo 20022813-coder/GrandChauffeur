@@ -1,0 +1,1 @@
+Open index.html in Chrome. Choose any Customer, Driver or Low-Fidelity screen from the directory.
